@@ -1,21 +1,35 @@
 ---
 import {
+  siAngular,
+  siApachemaven,
+  siAstro,
+  siBitbucket,
   siC,
   siCisco,
   siDocker,
+  siFlask,
   siGit,
+  siGithubactions,
   siGitlab,
+  siGrafana,
   siJavascript,
+  siJenkins,
   siJetbrains,
   siKubernetes,
   siLinux,
   siMacos,
+  siMariadb,
+  siNextcloud,
+  siNodedotjs,
   siOpenjdk,
+  siPrometheus,
   siProxmox,
   siPython,
   siTypescript,
   siVmware,
   siVuedotjs,
+  siWireguard,
+  siWordpress,
 } from 'simple-icons';
 import TechItem from '../components/TechItem.astro';
 import '../styles/global.css';
@@ -27,7 +41,7 @@ const currentYear = new Date().getFullYear();
 const canonicalUrl = new URL('/', Astro.site).href;
 const socialImage = new URL('/social-preview.png', Astro.site).href;
 const pageTitle = 'Marcel Kaiser — Informatik & IT-Management';
-const pageDescription = 'Marcel Kaiser, M.Sc. Informatik und IT-Abteilungsleiter. IT-Management, Infrastruktur, IT-Sicherheit, Softwareentwicklung und ehrenamtliche Digitalisierung bei der Feuerwehr.';
+const pageDescription = 'Marcel Kaiser, M.Sc. Informatik und IT-Abteilungsleiter. IT-Management, Infrastruktur, IT-Sicherheit, Softwareentwicklung, IT-Governance und ehrenamtliche Digitalisierung bei der Feuerwehr.';
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -39,34 +53,79 @@ const person = {
 
 const techGroups = [
   {
-    name: 'Betriebssysteme',
+    id: 'infrastruktur',
+    name: 'Infrastruktur & Virtualisierung',
     items: [
       { name: 'Linux', logo: siLinux },
-      { name: 'Windows', short: 'Win' },
+      { name: 'Windows / Windows Server', short: 'Win' },
       { name: 'macOS', logo: siMacos },
+      { name: 'Proxmox VE', logo: siProxmox },
+      { name: 'VMware / ESXi', logo: siVmware },
+      { name: 'Docker', logo: siDocker },
+      { name: 'Kubernetes', logo: siKubernetes },
+      { name: 'Oracle Cloud', short: 'OCI' },
     ],
   },
   {
-    name: 'Infrastruktur & Netzwerk',
+    id: 'sicherheit',
+    name: 'Netzwerk, Sicherheit & Identity',
     items: [
-      { name: 'Proxmox VE', logo: siProxmox },
-      { name: 'VMware / ESXi', logo: siVmware },
-      { name: 'Hypervisor', short: 'HV' },
       { name: 'Cisco', logo: siCisco },
       { name: 'Sophos', short: 'S' },
       { name: 'Sophos Mobile', short: 'SM' },
-    ],
-  },
-  {
-    name: 'Automation & Management',
-    items: [
-      { name: 'Power Automate', short: 'PA' },
-      { name: 'Matrix42', short: 'M42' },
       { name: 'Active Directory', short: 'AD' },
+      { name: 'Microsoft Entra ID', short: 'ID' },
+      { name: 'CrowdSec', short: 'CS' },
+      { name: 'WireGuard', logo: siWireguard },
     ],
   },
   {
-    name: 'Entwicklung & Plattformen',
+    id: 'zusammenarbeit',
+    name: 'Cloud, Zusammenarbeit & ITSM',
+    items: [
+      { name: 'Microsoft 365', short: 'M365' },
+      { name: 'Nextcloud', logo: siNextcloud },
+      { name: 'Matrix42', short: 'M42' },
+    ],
+  },
+  {
+    id: 'devops',
+    name: 'DevOps & Automatisierung',
+    items: [
+      { name: 'Git', logo: siGit },
+      { name: 'GitHub Actions', logo: siGithubactions },
+      { name: 'GitLab', logo: siGitlab },
+      { name: 'Bitbucket', logo: siBitbucket },
+      { name: 'Jenkins', logo: siJenkins },
+      { name: 'Maven', logo: siApachemaven },
+      { name: 'SonarQube Cloud', short: 'SQ' },
+      { name: 'PowerShell', short: 'PS' },
+      { name: 'Power Automate', short: 'PA' },
+    ],
+  },
+  {
+    id: 'monitoring',
+    name: 'Monitoring & Observability',
+    items: [
+      { name: 'Grafana', logo: siGrafana },
+      { name: 'Prometheus', logo: siPrometheus },
+      { name: 'Loki', short: 'L' },
+      { name: 'Grafana Alloy', short: 'GA' },
+      { name: 'Alertmanager', short: 'AM' },
+    ],
+  },
+  {
+    id: 'ki',
+    name: 'KI & LLM-Plattformen',
+    items: [
+      { name: 'OpenAI API', short: 'AI' },
+      { name: 'Open WebUI', short: 'OW' },
+      { name: 'LLM-Integration', short: 'LLM' },
+    ],
+  },
+  {
+    id: 'entwicklung',
+    name: 'Softwareentwicklung',
     items: [
       { name: 'Java', logo: siOpenjdk },
       { name: 'Python', logo: siPython },
@@ -75,12 +134,51 @@ const techGroups = [
       { name: 'TypeScript', logo: siTypescript },
       { name: 'JavaScript', logo: siJavascript },
       { name: 'Vue.js', logo: siVuedotjs },
-      { name: 'Docker', logo: siDocker },
-      { name: 'Kubernetes', logo: siKubernetes },
-      { name: 'Git', logo: siGit },
-      { name: 'GitLab', logo: siGitlab },
+      { name: 'Angular', logo: siAngular },
+      { name: 'Node.js', logo: siNodedotjs },
+      { name: 'Astro', logo: siAstro },
+      { name: 'Flask', logo: siFlask },
+      { name: 'WordPress', logo: siWordpress },
       { name: 'JetBrains', logo: siJetbrains },
     ],
+  },
+  {
+    id: 'datenbanken',
+    name: 'Datenbanken',
+    items: [
+      { name: 'Oracle Database', short: 'ORA' },
+      { name: 'Microsoft SQL Server', short: 'MS' },
+      { name: 'MariaDB', logo: siMariadb },
+      { name: 'SQL', short: 'SQL' },
+    ],
+  },
+];
+
+const managementAreas = [
+  {
+    name: 'IT-Strategie',
+    description: 'Technologische Ausrichtung, Priorisierung und nachhaltige Weiterentwicklung der IT-Landschaft.',
+  },
+  {
+    name: 'IT-Personalführung',
+    description: 'Führung und Weiterentwicklung eines IT-Teams sowie Gestaltung der Zusammenarbeit.',
+  },
+  {
+    name: 'IT-Governance',
+    description: 'Steuerung von IT-Prozessen, Verantwortlichkeiten, Risiken und Compliance-Anforderungen.',
+    topics: ['ISMS', 'Orientierung an ISO/IEC 27001', 'IT-Compliance'],
+  },
+  {
+    name: 'Informationssicherheit',
+    description: 'Risikoorientierter Schutz von Informationen und IT-Systemen sowie Weiterentwicklung organisatorischer Sicherheitsmaßnahmen.',
+  },
+  {
+    name: 'IT-Projektmanagement',
+    description: 'Planung, Koordination und Steuerung technischer und organisatorischer IT-Projekte.',
+  },
+  {
+    name: 'Digitale Transformation',
+    description: 'Modernisierung von Prozessen, Automatisierung und verantwortungsvoller Einsatz neuer Technologien.',
   },
 ];
 
@@ -267,6 +365,22 @@ const projects = [
             </li>
           </ol>
         </div>
+        <div class="management" aria-labelledby="management-heading">
+          <h3 id="management-heading" class="management__heading reveal" data-reveal>Schwerpunkte im IT-Management</h3>
+          <div class="management__grid">
+            {managementAreas.map((area) => (
+              <article class="management__area reveal" data-reveal>
+                <h4>{area.name}</h4>
+                <p>{area.description}</p>
+                {area.topics && (
+                  <ul aria-label="Themenschwerpunkte">
+                    {area.topics.map((topic) => <li>{topic}</li>)}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section class="tech section" id="tech-stack">
@@ -275,13 +389,22 @@ const projects = [
         <div class="tech__heading">
           <h2 class="reveal" data-reveal>Technologien & Werkzeuge</h2>
           <p class="reveal" data-reveal>
-            Eine Auswahl der Systeme, Plattformen und Sprachen, mit denen ich arbeite.
+            Eine Auswahl an Technologien aus meiner beruflichen Praxis, dem Studium und eigenen Projekten.
           </p>
         </div>
 
-        <div class="tech-groups">
+        <div class="tech-filter" data-tech-filter hidden>
+          <label for="tech-category">Kategorie</label>
+          <select id="tech-category" data-tech-category aria-controls="tech-groups">
+            <option value="all">Alle Bereiche</option>
+            {techGroups.map((group) => <option value={group.id}>{group.name}</option>)}
+          </select>
+          <p class="tech-filter__status" data-tech-status aria-live="polite"></p>
+        </div>
+
+        <div class="tech-groups" id="tech-groups">
           {techGroups.map((group) => (
-            <section class="tech-group reveal" data-reveal>
+            <section class="tech-group reveal" data-reveal data-tech-group={group.id}>
               <h3>{group.name}</h3>
               <ul class="tech-list">
                 {group.items.map((item) => <TechItem {...item} />)}
@@ -472,6 +595,26 @@ const projects = [
         );
         document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
         root.classList.add('js');
+      }
+
+      // Progressive enhancement: without JavaScript all technology groups stay visible.
+      const techFilter = document.querySelector<HTMLElement>('[data-tech-filter]');
+      const techCategory = document.querySelector<HTMLSelectElement>('[data-tech-category]');
+      const techStatus = document.querySelector<HTMLElement>('[data-tech-status]');
+      const techSections = [...document.querySelectorAll<HTMLElement>('[data-tech-group]')];
+      if (techFilter && techCategory) {
+        const filterTechnologies = () => {
+          let count = 0;
+          techSections.forEach((section) => {
+            const visible = techCategory.value === 'all' || section.dataset.techGroup === techCategory.value;
+            section.hidden = !visible;
+            if (visible) count += section.querySelectorAll('.tech-item').length;
+          });
+          if (techStatus) techStatus.textContent = `${count} Einträge`;
+        };
+        techCategory.addEventListener('change', filterTechnologies);
+        filterTechnologies();
+        techFilter.hidden = false;
       }
 
       const timeline = document.querySelector<HTMLElement>('[data-timeline]');
