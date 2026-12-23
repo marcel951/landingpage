@@ -1,3 +1,5 @@
 {
-  "extends": "astro/tsconfigs/strict"
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "playwright.config.ts", "astro.config.mjs"],
+  "exclude": ["node_modules", "dist", "playwright-report", "playwright-report-external", "test-results", "test-results-external", "lighthouse-report", ".lighthouseci"]
 }

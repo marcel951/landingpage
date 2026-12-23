@@ -1,47 +1,99 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Pull Requests aus dev vor dem Merge prüfen, aber nicht deployen.
   pull_request:
     branches: [main]
-  # Ein Merge nach main erzeugt einen Push und startet das Deployment.
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '19 6 * * 1'
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# PR-Prüfungen dürfen laufende Produktions-Deployments nicht abbrechen.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || github.event_name == 'schedule' && 'scheduled' || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v6
         with:
           persist-credentials: false
 
+      - name: Node.js einrichten
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Astro prüfen und bauen
+        id: astro-build
+        run: npm run verify
+
+      - name: Chromium und Systemabhängigkeiten installieren
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser- und Barrierefreiheitstests
+        run: npm run test:browser
+
+      - name: Externe Links prüfen
+        if: ${{ !cancelled() && steps.astro-build.outcome == 'success' }}
+        env:
+          PW_REPORT_DIR: playwright-report-external
+          PW_OUTPUT_DIR: test-results-external
+        run: npm run test:links
+
+      - name: Lighthouse CI
+        if: ${{ !cancelled() && steps.astro-build.outcome == 'success' }}
+        run: npm run test:lighthouse
+
+      - name: Prüfberichte speichern
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: website-quality-reports
+          path: |
+            playwright-report/
+            test-results/
+            playwright-report-external/
+            test-results-external/
+            lighthouse-report/
+            .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: GitHub Pages konfigurieren
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/configure-pages@v5
 
-      - name: Website prüfen, bauen und hochladen
-        uses: withastro/action@v6
+      - name: Geprüfte Website hochladen
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@v4
         with:
-          node-version: 24
-          build-cmd: npm run verify
+          path: dist
 
   deploy:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

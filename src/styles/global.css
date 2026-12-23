@@ -474,13 +474,14 @@
 
   .career-timeline {
     --timeline-progress: 0;
+    --timeline-steps: 5;
     position: relative;
     margin-top: clamp(4rem, 9vw, 7rem);
   }
 
   .career-timeline ol {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--timeline-steps), minmax(0, 1fr));
     gap: clamp(1rem, 3vw, 2rem);
     padding: 0;
     margin: 0;
@@ -499,7 +500,7 @@
 
   .career-timeline__track span {
     display: block;
-    width: calc(var(--timeline-progress) * 20%);
+    width: calc(var(--timeline-progress) * 100% / var(--timeline-steps));
     height: 100%;
     background: var(--accent);
     transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -527,7 +528,6 @@
   }
 
   .js .career-step:not(.is-active) {
-    opacity: 0.32;
     transform: translateY(1rem);
   }
 
@@ -986,7 +986,7 @@
 
   .career-timeline__track span {
     width: 100%;
-    height: calc(var(--timeline-progress) * 20%);
+    height: calc(var(--timeline-progress) * 100% / var(--timeline-steps));
     transition: height 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
