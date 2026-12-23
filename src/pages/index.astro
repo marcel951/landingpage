@@ -24,6 +24,18 @@ const githubUrl = 'https://github.com/marcel951';
 const linkedinUrl = 'https://www.linkedin.com/in/marcel-kaiser-86a9b9237/';
 const emailAddress = '';
 const currentYear = new Date().getFullYear();
+const canonicalUrl = new URL('/', Astro.site).href;
+const socialImage = new URL('/social-preview.png', Astro.site).href;
+const pageTitle = 'Marcel Kaiser — Informatik & IT-Management';
+const pageDescription = 'Marcel Kaiser, M.Sc. Informatik und IT-Abteilungsleiter. IT-Management, Infrastruktur, IT-Sicherheit, Softwareentwicklung und ehrenamtliche Digitalisierung bei der Feuerwehr.';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Marcel Kaiser',
+  jobTitle: 'IT-Abteilungsleiter',
+  url: canonicalUrl,
+  sameAs: [githubUrl, linkedinUrl],
+};
 
 const techGroups = [
   {
@@ -101,28 +113,37 @@ const projects = [
     <meta name="viewport" content="width=device-width" />
     <meta
       name="description"
-      content="Marcel Kaiser — Informatiker und Fachinformatiker für Systemintegration mit Erfahrung in Infrastruktur, Administration und Softwareentwicklung."
+      content={pageDescription}
     />
     <meta name="theme-color" content="#f5f5f2" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
-    <meta property="og:title" content="Marcel Kaiser — Informatik & Systemintegration" />
+    <meta property="og:title" content={pageTitle} />
     <meta
       property="og:description"
-      content="Portfolio über Systemintegration, IT-Infrastruktur und Softwareentwicklung."
+      content={pageDescription}
     />
-    <meta property="og:url" content="https://kaiser-marcel.de" />
-    <link rel="canonical" href="https://kaiser-marcel.de" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marcel Kaiser – Informatik & IT-Management" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="Marcel Kaiser – Informatik & IT-Management" />
+    <link rel="canonical" href={canonicalUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="manifest" href="./site.webmanifest" />
-    <title>Marcel Kaiser — Informatik & Systemintegration</title>
+    <title>{pageTitle}</title>
     <script is:inline>
-      const preferredTheme = 'light';
-      document.documentElement.classList.add('js');
-
+      const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       try {
         const savedTheme = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = savedTheme || preferredTheme;
+        document.documentElement.dataset.theme =
+          savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : preferredTheme;
       } catch {
         document.documentElement.dataset.theme = preferredTheme;
       }
@@ -134,16 +155,18 @@ const projects = [
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Marcel Kaiser – Startseite">
         <span class="wordmark__name">Marcel Kaiser</span>
-        <span class="wordmark__role">Informatik</span>
+        <span class="wordmark__role">Informatik & IT-Management</span>
       </a>
 
       <nav class="main-nav" aria-label="Hauptnavigation">
         <a href="#profil">Profil</a>
         <a href="#tech-stack">Tech-Stack</a>
         <a href="#projekte">Projekte</a>
+        <a href="#ehrenamt">Ehrenamt</a>
+        <a href="#kontakt">Kontakt</a>
       </nav>
 
-      <button class="theme-toggle" type="button" aria-label="Farbschema wechseln">
+      <button class="theme-toggle" type="button" aria-label="Dunkles Farbschema" aria-pressed="false">
         <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
@@ -159,10 +182,11 @@ const projects = [
         <div class="hero__copy">
           <p class="eyebrow reveal" data-reveal>Persönliches Portfolio</p>
           <h1 class="reveal" data-reveal>Marcel<br />Kaiser</h1>
-          <p class="hero__role reveal" data-reveal>Informatik · Systemintegration</p>
+          <p class="hero__role reveal" data-reveal>M.Sc. Informatik · IT-Management & Technologie</p>
           <p class="hero__intro reveal" data-reveal>
-            Ich verbinde langjährige Praxiserfahrung in der Systemintegration mit einem
-            Informatikstudium und einem ganzheitlichen Blick auf moderne IT-Systeme.
+            Als IT-Abteilungsleiter in der kommunalen Versorgungswirtschaft verbinde ich
+            technische Erfahrung mit strategischer Verantwortung. Mein Fokus liegt auf
+            sicheren, verlässlichen IT-Systemen und einer nachhaltigen Digitalisierung.
           </p>
           <div class="hero__actions reveal" data-reveal>
             <a class="button" href="#profil">Mehr erfahren <span aria-hidden="true">↓</span></a>
@@ -193,17 +217,17 @@ const projects = [
           <h2 class="reveal" data-reveal>Praxis trifft Informatik.</h2>
           <div class="profile__text reveal" data-reveal>
             <p>
-              Nach meiner Ausbildung zum Fachinformatiker für Systemintegration habe ich
-              langjährige Berufserfahrung im Betrieb und in der Betreuung von IT-Systemen
-              gesammelt – insbesondere in der Energiebranche und im Umfeld kommunaler
-              Versorgungsunternehmen. Ergänzend dazu habe ich Informatik studiert und sowohl
-              den Bachelor- als auch den Masterabschluss erworben.
+              Mein beruflicher Weg begann mit der Systemintegration. Die Praxiserfahrung
+              im Betrieb kommunaler IT-Infrastrukturen habe ich durch ein Bachelor- und
+              Masterstudium der Informatik an der Technischen Hochschule Mittelhessen
+              um wissenschaftliche und softwaretechnische Perspektiven erweitert.
             </p>
             <p>
-              Mein Schwerpunkt liegt an der Schnittstelle zwischen Infrastruktur,
-              Administration und Softwareentwicklung. Dazu gehören unter anderem virtuelle
-              Umgebungen, Datenbanksysteme, Gerätemanagement, Anwendungsbetreuung und
-              IT-Projektarbeit.
+              Heute leite ich die IT-Abteilung eines kommunalen Versorgungsunternehmens.
+              Zu meinen Aufgaben gehören die strategische Weiterentwicklung der IT,
+              Informationssicherheit, Digitalisierung und die Führung eines IT-Teams.
+              Dabei bleibt mir die technische Perspektive wichtig – von Infrastruktur
+              und Automatisierung bis zur Softwareentwicklung.
             </p>
           </div>
         </div>
@@ -213,27 +237,33 @@ const projects = [
           <ol>
             <li class="career-step" data-timeline-step>
               <span class="career-step__number">01</span>
-              <p class="career-step__phase">Fundament</p>
+              <p class="career-step__phase">Abschluss 2021</p>
               <h3>Ausbildung</h3>
               <p>Fachinformatiker für Systemintegration</p>
             </li>
             <li class="career-step" data-timeline-step>
               <span class="career-step__number">02</span>
-              <p class="career-step__phase">Praxis</p>
+              <p class="career-step__phase">Berufspraxis</p>
               <h3>Systemintegration</h3>
               <p>IT-Betrieb und Projekte in der Energiebranche</p>
             </li>
             <li class="career-step" data-timeline-step>
               <span class="career-step__number">03</span>
-              <p class="career-step__phase">Vertiefung</p>
+              <p class="career-step__phase">Abschluss 2024</p>
               <h3>Bachelor Informatik</h3>
-              <p>Softwareentwicklung und Informatik</p>
+              <p>Bachelor of Science an der THM</p>
             </li>
             <li class="career-step" data-timeline-step>
               <span class="career-step__number">04</span>
-              <p class="career-step__phase">Abschluss</p>
+              <p class="career-step__phase">Abschluss 2026</p>
               <h3>Master Informatik</h3>
-              <p>Erfolgreicher Masterabschluss in Informatik</p>
+              <p>Master of Science an der THM</p>
+            </li>
+            <li class="career-step career-step--current" data-timeline-step>
+              <span class="career-step__number">05</span>
+              <p class="career-step__phase">Seit September 2026</p>
+              <h3>IT-Abteilungsleiter</h3>
+              <p>IT-Strategie, Führung und Digitalisierung in der kommunalen Versorgungswirtschaft</p>
             </li>
           </ol>
         </div>
@@ -299,8 +329,57 @@ const projects = [
         </div>
       </section>
 
+      <section class="volunteering section" id="ehrenamt">
+        <div class="section-label reveal" data-reveal><span>04</span><p>Ehrenamt</p></div>
+
+        <div class="profile__content">
+          <h2 class="reveal" data-reveal>Technologie für das Ehrenamt.</h2>
+          <div class="profile__text reveal" data-reveal>
+            <p>
+              In der Freiwilligen Feuerwehr Homberg (Ohm) engagiere ich mich ehrenamtlich.
+              Neben dem Feuerwehrdienst bringe ich meine berufliche Erfahrung in die
+              Digitalisierung der Feuerwehr ein. Ziel ist es, die Zusammenarbeit zu
+              vereinfachen und den organisatorischen Aufwand im Ehrenamt zu reduzieren.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-list">
+          <article class="project project--no-link reveal" data-reveal>
+            <div class="project__meta"><span>Webentwicklung</span><span>Öffentlichkeitsarbeit</span></div>
+            <div class="project__content">
+              <h3>Feuerwehr-Webseite</h3>
+              <p>
+                Konzeption und technische Umsetzung eines modernen Webauftritts für die
+                Freiwillige Feuerwehr Homberg (Ohm). Ein eigenes WordPress-Child-Theme und
+                individuelle Erweiterungen strukturieren Informationen zu den Abteilungen,
+                Fahrzeugen, Ansprechpartnern und der Nachwuchsarbeit.
+              </p>
+              <ul aria-label="Technologien der Feuerwehr-Webseite">
+                <li>WordPress</li><li>Webentwicklung</li><li>Responsive Design</li>
+              </ul>
+            </div>
+          </article>
+          <article class="project project--no-link reveal" data-reveal>
+            <div class="project__meta"><span>Digitalisierung</span><span>Interne Zusammenarbeit</span></div>
+            <div class="project__content">
+              <h3>Cloud & digitale Dienste</h3>
+              <p>
+                Bereitstellung und Betrieb einer Cloud-Plattform sowie interner digitaler
+                Dienste für die Feuerwehr. Der Schwerpunkt liegt auf verlässlichem Zugriff
+                auf gemeinsame Dokumente, digitaler Zusammenarbeit und der Vereinfachung
+                organisatorischer Abläufe, etwa bei der Ressourcenplanung.
+              </p>
+              <ul aria-label="Schwerpunkte der Digitalisierung">
+                <li>Cloud-Betrieb</li><li>Digitale Zusammenarbeit</li><li>Interne Services</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="contact section" id="kontakt">
-        <div class="section-label reveal" data-reveal><span>04</span><p>Kontakt</p></div>
+        <div class="section-label reveal" data-reveal><span>05</span><p>Kontakt</p></div>
 
         <div class="contact__content">
           <h2 class="reveal" data-reveal>Interesse an einem Austausch?</h2>
@@ -328,7 +407,7 @@ const projects = [
 
     <footer class="site-footer">
       <p>© {currentYear} Marcel Kaiser</p>
-      <p>kaiser-marcel.de</p>
+      <p>web.kaiser-marcel.de</p>
       <a href="#top">Nach oben ↑</a>
     </footer>
 
@@ -338,14 +417,30 @@ const projects = [
       const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
       const themeWave = document.querySelector<HTMLElement>('[data-theme-wave]');
 
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      let manualTheme = false;
+      try {
+        const saved = localStorage.getItem('theme');
+        manualTheme = saved === 'light' || saved === 'dark';
+      } catch {
+        // Storage can be unavailable in private or restricted contexts.
+      }
+
       const updateThemeMeta = () => {
-        themeMeta?.setAttribute('content', root.dataset.theme === 'dark' ? '#171816' : '#f5f5f2');
+        const dark = root.dataset.theme === 'dark';
+        themeMeta?.setAttribute('content', dark ? '#171816' : '#f5f5f2');
+        themeToggle?.setAttribute('aria-pressed', String(dark));
       };
 
       themeToggle?.addEventListener('click', () => {
         const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         root.dataset.theme = nextTheme;
-        localStorage.setItem('theme', nextTheme);
+        manualTheme = true;
+        try {
+          localStorage.setItem('theme', nextTheme);
+        } catch {
+          // The theme remains available for the current page.
+        }
         updateThemeMeta();
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && themeWave) {
           themeWave.classList.remove('is-active');
@@ -354,41 +449,54 @@ const projects = [
         }
       });
 
+      systemTheme.addEventListener('change', (event) => {
+        if (!manualTheme) {
+          root.dataset.theme = event.matches ? 'dark' : 'light';
+          updateThemeMeta();
+        }
+      });
+
       updateThemeMeta();
 
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 },
-      );
-
-      document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
+        root.classList.add('js');
+      }
 
       const timeline = document.querySelector<HTMLElement>('[data-timeline]');
       const timelineSteps = document.querySelectorAll<HTMLElement>('[data-timeline-step]');
-      const timelineObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const step = entry.target as HTMLElement;
-            step.classList.add('is-active');
-            timeline?.style.setProperty('--timeline-progress', `${Number(step.dataset.step) + 1}`);
-            timelineObserver.unobserve(step);
-          });
-        },
-        { threshold: 0.55 },
-      );
+      if ('IntersectionObserver' in window) {
+        let timelineProgress = 0;
+        const timelineObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const step = entry.target as HTMLElement;
+              step.classList.add('is-active');
+              timelineProgress = Math.max(timelineProgress, Number(step.dataset.step) + 1);
+              timeline?.style.setProperty('--timeline-progress', String(timelineProgress));
+              timelineObserver.unobserve(step);
+            });
+          },
+          { threshold: 0.55 },
+        );
 
-      timelineSteps.forEach((step, index) => {
-        step.dataset.step = String(index);
-        timelineObserver.observe(step);
-      });
+        timelineSteps.forEach((step, index) => {
+          step.dataset.step = String(index);
+          timelineObserver.observe(step);
+        });
+      }
 
       const mathCanvas = document.querySelector<HTMLCanvasElement>('[data-math-field]');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -399,6 +507,10 @@ const projects = [
         let width = 0;
         let height = 0;
         let frame = 0;
+        let animationId: number | null = null;
+        let heroVisible = !('IntersectionObserver' in window);
+        const hero = mathCanvas.closest<HTMLElement>('.hero');
+        const shouldAnimate = () => heroVisible && !document.hidden && !reducedMotion.matches;
         let points: Array<{ x: number; y: number; vx: number; vy: number; baseVx: number; baseVy: number }> = [];
         const pointer = { x: 0, y: 0, active: false };
 
@@ -502,7 +614,7 @@ const projects = [
             }
           });
           drawMathField();
-          if (!reducedMotion.matches) requestAnimationFrame(animateMathField);
+          animationId = shouldAnimate() ? requestAnimationFrame(animateMathField) : null;
         };
 
         const resizeMathField = () => {
@@ -531,7 +643,6 @@ const projects = [
 
         new ResizeObserver(resizeMathField).observe(mathCanvas);
         new MutationObserver(drawMathField).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-        const hero = mathCanvas.closest<HTMLElement>('.hero');
         hero?.addEventListener('pointermove', (event) => {
           if (reducedMotion.matches) return;
           const bounds = mathCanvas.getBoundingClientRect();
@@ -540,8 +651,27 @@ const projects = [
           pointer.active = true;
         });
         hero?.addEventListener('pointerleave', () => (pointer.active = false));
+        const syncAnimation = () => {
+          const running = shouldAnimate();
+          hero?.toggleAttribute('data-animation-paused', !running);
+          if (running && animationId === null) {
+            animationId = requestAnimationFrame(animateMathField);
+          } else if (!running && animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+            pointer.active = false;
+          }
+        };
+        if (hero && 'IntersectionObserver' in window) {
+          new IntersectionObserver(([entry]) => {
+            heroVisible = entry.isIntersecting;
+            syncAnimation();
+          }).observe(hero);
+        }
+        document.addEventListener('visibilitychange', syncAnimation);
+        reducedMotion.addEventListener('change', syncAnimation);
         resizeMathField();
-        if (!reducedMotion.matches) requestAnimationFrame(animateMathField);
+        syncAnimation();
       }
     </script>
   </body>

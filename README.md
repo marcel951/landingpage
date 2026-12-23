@@ -1,8 +1,8 @@
-# kaiser-marcel.de
+# web.kaiser-marcel.de
 
 [![Deploy to GitHub Pages](https://github.com/marcel951/landingpage/actions/workflows/deploy.yml/badge.svg)](https://github.com/marcel951/landingpage/actions/workflows/deploy.yml)
 
-Quellcode für die persönliche Website von Marcel Kaiser. Die Seite stellt mein Profil an der Schnittstelle von Systemintegration, Infrastruktur und Softwareentwicklung vor.
+Quellcode für die persönliche Website von Marcel Kaiser. Die Seite stellt mein Profil an der Schnittstelle von IT-Management, Infrastruktur und Softwareentwicklung sowie mein ehrenamtliches Engagement vor.
 
 ## Technischer Aufbau
 
@@ -10,7 +10,7 @@ Quellcode für die persönliche Website von Marcel Kaiser. Die Seite stellt mein
 - TypeScript und modernes CSS ohne Frontend-Framework
 - lokal eingebettete Technologie-Logos aus [Simple Icons](https://simpleicons.org/)
 - automatisches Deployment mit GitHub Actions und GitHub Pages
-- eigene Domain: [kaiser-marcel.de](https://kaiser-marcel.de)
+- eigene Domain: [web.kaiser-marcel.de](https://web.kaiser-marcel.de)
 
 Die Seite benötigt im Browser keine externen JavaScript- oder Logo-CDNs und wird vollständig statisch erzeugt.
 
