@@ -9,3 +9,9 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+playwright-report/
+test-results/
+lighthouse-report/
+.lighthouseci/
+playwright-report-external/
+test-results-external/

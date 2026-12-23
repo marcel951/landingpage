@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://web.kaiser-marcel.de/sitemap.xml
