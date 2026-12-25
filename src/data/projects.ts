@@ -10,11 +10,11 @@ export const projects = [
   },
   {
     number: '02',
-    type: 'Teamprojekt · Secure Software Engineering',
-    name: 'Noteify',
+    type: 'Masterprojekt · Programmiersprachen',
+    name: 'Namespaced-Modal',
     description:
-      'Eine browserbasierte Notiz-Anwendung mit privaten und öffentlichen Notizen. Das abgeschlossene Hochschulprojekt kombiniert ein Angular-Frontend mit Node.js, MariaDB und einer containerisierten Infrastruktur.',
-    technologies: ['Angular', 'TypeScript', 'Node.js', 'MariaDB', 'Docker'],
-    url: 'https://github.com/marcel951/Noteify',
+      'Eine regelbasierte Programmiersprache für symbolische Berechnungen. Der in Java entwickelte Interpreter kombiniert Pattern Matching und Term-Rewriting mit der Organisation von Regeln in Namensräumen sowie einer interaktiven REPL mit schrittweiser Auswertung und Debugging.',
+    technologies: ['Java 21', 'Gradle', 'JUnit', 'Term-Rewriting'],
+    url: null,
   },
 ];

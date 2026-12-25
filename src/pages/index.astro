@@ -206,7 +206,7 @@ const person = {
 
         <div class="project-list">
           {projects.map((project) => (
-            <article class="project reveal" data-reveal>
+            <article class:list={["project", "reveal", { "project--no-link": !project.url }]} data-reveal>
               <div class="project__meta">
                 <span>{project.number}</span>
                 <span>{project.type}</span>
@@ -218,15 +218,17 @@ const person = {
                   {project.technologies.map((technology) => <li>{technology}</li>)}
                 </ul>
               </div>
-              <a
-                class="project__link"
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.name} auf GitHub öffnen`}
-              >
-                <span aria-hidden="true">↗</span>
-              </a>
+              {project.url && (
+                <a
+                  class="project__link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.name} auf GitHub öffnen`}
+                >
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </article>
           ))}
         </div>
