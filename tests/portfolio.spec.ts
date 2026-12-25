@@ -16,6 +16,13 @@ test('Startseite zeigt alle Inhalte und hat keinen horizontalen Überlauf', asyn
   await expect(page.locator('[data-timeline-step]')).toHaveCount(profile.career.length);
   await expect(page.locator('.management__area')).toHaveCount(managementAreas.length);
   await expect(page.locator('#projekte .project')).toHaveCount(projects.length);
+  const featuredProject = page.locator('#projekte .project').filter({
+    has: page.getByRole('heading', { name: 'Namespaced-Modal', exact: true }),
+  });
+  await expect(featuredProject).toHaveCount(1);
+  await expect(featuredProject.getByRole('link')).toHaveCount(0);
+  await expect(page.locator('#projekte').getByRole('heading', { name: 'Noteify', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Leansi auf GitHub öffnen' })).toHaveAttribute('href', 'https://github.com/marcel951/Leansi');
   await expect(page.locator('#ehrenamt .project')).toHaveCount(volunteering.projects.length);
   await expect(page.getByRole('heading', { name: 'IT-Governance' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
