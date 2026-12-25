@@ -598,6 +598,10 @@
     background: var(--bg);
   }
 
+  .management__area:last-child:nth-child(5) {
+    grid-column: span 2;
+  }
+
   .management__area h4 {
     margin: 0 0 0.65rem;
     color: var(--ink);
@@ -1006,6 +1010,10 @@
 @media (max-width: 34rem) {
   .management__grid {
     grid-template-columns: 1fr;
+  }
+
+  .management__area:last-child:nth-child(5) {
+    grid-column: auto;
   }
 
   .tech-filter__status {
