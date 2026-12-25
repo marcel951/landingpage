@@ -20,7 +20,7 @@ test('Startseite zeigt alle Inhalte und hat keinen horizontalen Überlauf', asyn
     has: page.getByRole('heading', { name: 'Namespaced-Modal', exact: true }),
   });
   await expect(featuredProject).toHaveCount(1);
-  await expect(featuredProject.getByRole('link')).toHaveCount(0);
+  await expect(featuredProject.getByRole('link', { name: 'Namespaced-Modal auf GitHub öffnen' })).toHaveAttribute('href', 'https://github.com/marcel951/namespaced-modal');
   await expect(page.locator('#projekte').getByRole('heading', { name: 'Noteify', exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Leansi auf GitHub öffnen' })).toHaveAttribute('href', 'https://github.com/marcel951/Leansi');
   await expect(page.locator('#ehrenamt .project')).toHaveCount(volunteering.projects.length);
