@@ -123,3 +123,37 @@ test('404-Seite führt auch bei tiefen URLs zurück zur Startseite', async ({ pa
   await back.click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Marcel\s*Kaiser/);
 });
+
+test('Projekte sind vor dem Tech-Stack, Fallstudien sind vorhanden', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('#projekte').evaluate(element =>
+    Boolean(element.compareDocumentPosition(document.querySelector('#tech-stack')!) & Node.DOCUMENT_POSITION_FOLLOWING),
+  )).toBe(true);
+  await expect(page.getByRole('heading', { name: 'Namespaced-Modal', exact: true })).toBeVisible();
+  await expect(page.locator('#ehrenamt .case-gallery img')).toHaveCount(2);
+  await expect(page.locator('#notizen')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link', { name: 'Notizen', exact: true })).toHaveCount(0);
+});
+
+test('REPL-Teilmenge führt Eingabe aus und behandelt fehlerhafte Ausdrücke', async ({ page }) => {
+  await page.goto('/');
+  const demo = page.locator('[data-modal-demo]');
+  await expect(demo).toBeVisible();
+  const result = demo.locator('[data-modal-output]');
+  await demo.getByRole('button', { name: 'Rekursion & Listen' }).click();
+  await expect(result).toHaveText('4');
+  await demo.getByRole('button', { name: 'Map', exact: true }).click();
+  await expect(result).toHaveText('(1 4 9)');
+  await demo.getByRole('button', { name: 'Fold', exact: true }).click();
+  await expect(result).toHaveText('6');
+  const input = demo.getByLabel('Ausdruck');
+  await input.fill('(+ (* 2 3) 4)');
+  await demo.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(result).toHaveText('10');
+  await input.fill('(+ 1 2');
+  await demo.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(result).toContainText('Klammer fehlt');
+  await input.fill('(+ 1 2) 3');
+  await demo.getByRole('button', { name: 'Auswerten' }).click();
+  await expect(result).toContainText('genau einen Ausdruck');
+});

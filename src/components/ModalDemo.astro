@@ -1,0 +1,41 @@
+<div class="modal-lab">
+  <div class="modal-lab__bar">
+    <span>namespaced-modal / playground</span>
+    <span class="modal-lab__tag">Browser-Demo</span>
+  </div>
+  <div class="modal-lab__body">
+    <p class="modal-lab__intro">Probiere die Term-Auswertung selbst aus. Diese didaktische Teilmenge läuft direkt im Browser; der vollständige Java-Interpreter liegt auf GitHub.</p>
+    <div data-modal-fallback>
+      <pre><code>&gt; (map square (1 2 3))
+(1 4 9)</code></pre>
+      <p>Die interaktive Eingabe benötigt JavaScript.</p>
+    </div>
+    <form data-modal-demo hidden>
+      <div class="modal-lab__examples" aria-label="Beispielausdrücke">
+        <button type="button" data-modal-example="(+ 5 3)">Addition</button>
+        <button type="button" data-modal-example="(map square (1 2 3))">Map</button>
+        <button type="button" data-modal-example="(length (append (1 2) (3 4)))">Rekursion &amp; Listen</button>
+        <button type="button" data-modal-example="(reverse (1 2 3))">Reverse</button>
+        <button type="button" data-modal-example="(filter even? (1 2 3 4))">Filter</button>
+        <button type="button" data-modal-example="(fold-left + 0 (1 2 3))">Fold</button>
+      </div>
+      <label for="modal-expression">Ausdruck</label>
+      <div class="modal-lab__input">
+        <input id="modal-expression" data-modal-input type="text" value="(map square (1 2 3))" maxlength="240" spellcheck="false" autocomplete="off" autocapitalize="off" />
+        <button type="submit">Auswerten</button>
+      </div>
+      <div class="modal-lab__result">
+        <span>Ergebnis</span>
+        <output data-modal-output for="modal-expression" aria-live="polite">(1 4 9)</output>
+      </div>
+      <details class="modal-lab__trace">
+        <summary>Vereinfachte Auswertungsschritte anzeigen</summary>
+        <pre data-modal-trace>(map square (1 2 3)) → (1 4 9)</pre>
+      </details>
+      <p class="modal-lab__hint">Unterstützt: +, -, *, square, length, reverse, append, map square, filter even?, fold-left +. Keine benutzerdefinierten Regeln in dieser Browser-Demo.</p>
+    </form>
+  </div>
+</div>
+<script>
+  import '../scripts/modal-demo';
+</script>
