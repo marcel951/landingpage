@@ -4,10 +4,6 @@ export const managementAreas = [
     description: 'Technologische Ausrichtung, Priorisierung und nachhaltige Weiterentwicklung der IT-Landschaft.',
   },
   {
-    name: 'IT-Personalführung',
-    description: 'Führung und Weiterentwicklung eines IT-Teams sowie Gestaltung der Zusammenarbeit.',
-  },
-  {
     name: 'IT-Governance',
     description: 'Steuerung von IT-Prozessen, Verantwortlichkeiten, Risiken und Compliance-Anforderungen.',
     topics: ['ISMS', 'Orientierung an ISO/IEC 27001', 'IT-Compliance'],
